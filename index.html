@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Онлайн-калькулятор пособия по временной нетрудоспособности — перенос Excel-калькулятора ILEX с сохранением исходной методики и оформления.">
+  <title>Калькулятор пособия по временной нетрудоспособности</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержанию</a>
+
+<header class="app-header no-print">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="32" height="32" fill="none">
+          <rect x="6" y="4" width="20" height="24" rx="2" fill="#FFFFFF" stroke="#2F5F9E" stroke-width="1.8"/>
+          <path d="M11 11h10M11 15h10M11 19h6" stroke="#2F5F9E" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M20.5 21.5l2 2 4-4.5" stroke="#1F6B4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <p class="eyebrow">Онлайн-версия Excel-калькулятора ILEX</p>
+        <h1>Пособие по временной нетрудоспособности</h1>
+      </div>
+    </div>
+    <div class="header-actions">
+      <label class="example-picker" for="exampleSelect">
+        <span>Пример</span>
+        <select id="exampleSelect" aria-label="Загрузить готовый пример"></select>
+      </label>
+      <button type="button" class="btn btn-light" id="btnNew">Новый расчет</button>
+      <button type="button" class="btn btn-primary" id="btnPrint">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+          <path d="M6 7V3h8v4M6 14H4a1 1 0 0 1-1-1V9a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4a1 1 0 0 1-1 1h-2M6 12h8v5H6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        Печать / PDF
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs no-print" aria-label="Разделы калькулятора">
+  <div class="tabs-inner" role="tablist">
+    <button type="button" class="tab-btn" role="tab" id="tab-recommendations" data-tab="recommendations" aria-controls="panel-recommendations" aria-selected="false">Рекомендации</button>
+    <button type="button" class="tab-btn" role="tab" id="tab-employees" data-tab="employees" aria-controls="panel-employees" aria-selected="false">Список сотрудников <span class="tab-count" id="employeesCount">0</span></button>
+    <button type="button" class="tab-btn" role="tab" id="tab-input" data-tab="input" aria-controls="panel-input" aria-selected="false">Исходные данные</button>
+    <button type="button" class="tab-btn" role="tab" id="tab-calc" data-tab="calc" aria-controls="panel-calc" aria-selected="false">Расчет пособия</button>
+    <button type="button" class="tab-btn" role="tab" id="tab-form" data-tab="form" aria-controls="panel-form" aria-selected="false">Выходная форма</button>
+  </div>
+</nav>
+
+<main id="main" class="container">
+  <div id="warnings" class="warnings no-print" aria-live="polite" hidden></div>
+
+  <section id="panel-recommendations" class="tab-panel" role="tabpanel" aria-labelledby="tab-recommendations">
+    <div class="page-heading">
+      <div>
+        <p class="kicker">Перед началом работы</p>
+        <h2>Рекомендации по работе с калькулятором</h2>
+      </div>
+      <span class="status-badge status-ok">Сверено с Excel: 24 сценария</span>
+    </div>
+
+    <div class="callout callout-info">
+      <strong>Как устроен калькулятор.</strong>
+      Это онлайн-перенос исходного Excel-калькулятора ILEX. Поля с жёлтой заливкой заполняются вручную; голубые и серые области рассчитываются автоматически. Цветовая палитра и шрифт Times New Roman сохранены, а методика расчёта воспроизведена строго по формулам исходника — включая отдельные его особенности.
+    </div>
+
+    <div class="cards-grid">
+      <article class="info-card">
+        <h3>Порядок заполнения</h3>
+        <ol class="steps">
+          <li><strong>Список сотрудников.</strong> Проверьте или добавьте сотрудников: ФИО, табельный номер, вид договора. Список используется для выбора сотрудника на листе «Исходные данные».</li>
+          <li><strong>Сотрудник и документ.</strong> Выберите сотрудника из списка — ФИО, табельный номер и вид договора подставятся автоматически. Табельный номер можно поправить вручную. Укажите серию и номер листка нетрудоспособности, даты обращения и назначения.</li>
+          <li><strong>Вид нетрудоспособности.</strong> Выберите код из листка нетрудоспособности. Справа отобразится его расшифровка и группа К4, от которой зависят правила расчёта.</li>
+          <li><strong>Период и начало ВН.</strong> Укажите период освобождения от работы и дату начала ВН. Именно дата начала ВН определяет месяц МЗП и месяц СЗП для максимального ограничения.</li>
+          <li><strong>Взносы, способ и заработок.</strong> Заполните продолжительность уплаты взносов, способ исчисления, среднедневной заработок и размер ставки. Для способа «не ниже минимального и не выше максимального» при отсутствии заработка укажите 0.</li>
+          <li><strong>Особые обстоятельства.</strong> При необходимости отметьте льготу, нарушение режима (появится таблица решения комиссии), алкогольное опьянение, прогул или нарушение самоизоляции.</li>
+          <li><strong>Результат.</strong> Откройте вкладку «Расчет пособия» для подробных блоков по трём месяцам, а «Выходная форма» — для печати краткого расчёта.</li>
+        </ol>
+      </article>
+
+      <article class="info-card">
+        <h3>Что важно учитывать</h3>
+        <ul class="rules-list">
+          <li><strong>Минимум из МЗП</strong> применяется к работникам по трудовым договорам. Для гражданско-правовых договоров он не применяется. За неполный месяц МЗП делится на календарные дни месяца и умножается на дни нетрудоспособности; при неполной ставке — пропорционально ставке.</li>
+          <li><strong>Размер из среднедневного заработка.</strong> При стаже 10 лет и более — 100%; менее 10 лет — 80% (для кодов с К4 = 1); льгота даёт 100%. Для кодов с К4 = 2 (уход за больным ребёнком и отдельные случаи) базовый размер — 100%.</li>
+          <li><strong>50% БПМ.</strong> В исходном Excel способ «50% БПМ» доступен только при начале ВН до 01.01.2025. Для кодов с К4 = 2 минимальный размер 50% БПМ учитывается и в общем способе, но только для периодов до 2025 года.</li>
+          <li><strong>Нарушение режима.</strong> Пособие назначается в размере 50% от исчисленного со дня нарушения на срок по решению комиссии. В таблице комиссии можно указать 100%, 80%, 50%, 40% или «пособие не назначается».</li>
+          <li><strong>Алкогольное опьянение.</strong> За первые 6 календарных дней пособие не назначается, за последующие дни — 50% от исчисленного в общем порядке.</li>
+          <li><strong>Прогул и самоизоляция.</strong> Если ВН наступила в период прогула без уважительной причины или нарушено требование о самоизоляции, пособие составляет 50% от исчисленного.</li>
+          <li><strong>Максимальный размер.</strong> Не более трёхкратной средней заработной платы работников в республике за месяц, предшествующий месяцу возникновения права на пособие, пропорционально дням нетрудоспособности в каждом месяце.</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="cards-grid cards-grid-2">
+      <article class="info-card">
+        <h3>Особенности исходного Excel, которые сохранены</h3>
+        <p class="muted">Калькулятор в строгом режиме повторяет формулы исходника, даже если они выглядят необычно. Это сделано, чтобы результат совпадал с Excel.</p>
+        <ul class="quirks-list">
+          <li><span class="code-chip">E42</span> В третьем месяце <code>E42 = СУММ(E35:E35)</code> — в итог попадает только первая строка блока. Если в третьем месяце есть комиссионные строки, сумма к выплате может быть занижена. Калькулятор показывает предупреждение и отдельно — результат исправленного варианта.</li>
+          <li><span class="code-chip">G42</span> В формуле <code>G42</code> нет проверки <code>Лист1!C21</code>, тогда как <code>G43</code> её содержит. Для ВН начиная с 01.01.2025 значение <code>G42</code> может остаться ненулевым и попасть в выходную форму, хотя итог <code>G43</code> обнуляется.</li>
+          <li><span class="code-chip">D15 / E15</span> В «Выходной форме» проценты для колонок распределения определяются только по первому месяцу: <code>D15 = MAX(Q17;S17)</code>, <code>E15 = MAX(T17;R17)</code>. Если во втором или третьем месяце другая ставка, колонки могут распределить сумму иначе, чем в подробном расчёте.</li>
+          <li><span class="code-chip">L35</span> В третьем месяце формула <code>L35</code> в ветке «иначе» возвращает <code>L7</code>, даже когда <code>L16</code> не равен «да», поэтому в строке может отображаться количество дней при ставке 0%.</li>
+          <li><span class="code-chip">L8</span> В «Выходной форме» пустая строка <code>K8</code> в сравнении <code>K8&gt;0</code> в Excel трактуется как ИСТИНА, поэтому «Размер ставки» выводится всегда, когда ставка заполнена.</li>
+        </ul>
+        <details class="details-box">
+          <summary>Что предлагается исправить в Excel и в будущей версии</summary>
+          <p>Исправить <code>E42</code> на <code>СУММ(E35:E41)</code>, синхронизировать проверку <code>C21</code> в <code>G42</code>, определять проценты «Выходной формы» по всем трём месяцам, устранить зависимость от пустой строки в <code>L8</code>, расширить справочники и добавить явную валидацию дат. Подробнее — в файле <strong>Улучшения.md</strong> рядом с калькулятором. В строгом режиме эти изменения не применяются.</p>
+        </details>
+      </article>
+
+      <article class="info-card">
+        <h3>Контрольные примеры ILEX</h3>
+        <p>Расчёт движка сверен с эталонами Excel COM по 24 сценариям: 2 856 сравнений, включая 168 ключевых итогов, — без расхождений. Основные примеры из материалов ILEX:</p>
+        <div class="table-wrap">
+          <table class="table compact">
+            <thead>
+              <tr>
+                <th scope="col">Материал ILEX</th>
+                <th scope="col">Ситуация</th>
+                <th scope="col" class="num">К выплате</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>98519</td><td>03.02–11.02.2026, заработок 0, ставка 1</td><td class="num"><strong>275,79</strong></td></tr>
+              <tr><td>98519</td><td>Тот же период, ставка 0,5</td><td class="num"><strong>137,89</strong></td></tr>
+              <tr><td>98519</td><td>Уход 28.10–06.11.2026, минимум из МЗП</td><td class="num"><strong>282,31</strong></td></tr>
+              <tr><td>98519</td><td>Уход 04.11–17.11.2026, СДЗ 24,50</td><td class="num"><strong>400,40</strong></td></tr>
+              <tr><td>98519</td><td>Заболевание 04.11–17.11.2026, СДЗ 24,50, ставка 0,8</td><td class="num"><strong>320,32</strong></td></tr>
+              <tr><td>96142</td><td>28.07–07.08.2026, СДЗ 25,20, стаж 10+</td><td class="num"><strong>304,45</strong></td></tr>
+              <tr><td>96142</td><td>Тот же период, ставка 0,75</td><td class="num"><strong>277,20</strong></td></tr>
+              <tr><td>96256</td><td>Алкогольное опьянение 06.01–27.01.2026</td><td class="num"><strong>416,00</strong></td></tr>
+              <tr><td>97864</td><td>Нарушение режима, комиссия 80% / 40%</td><td class="num"><strong>221,42</strong></td></tr>
+              <tr><td>97869</td><td>ВН в период прогула, 50% от 80%</td><td class="num"><strong>480,00</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted">В публичном примере ILEX с условным СЗПР 3000 итог также совпадает (780,00). Небольшое расхождение в статье 96142 (3304,36 против 3304,37) не влияет на итог и связано с округлением максимума: Excel округляет по месяцам, статья — по общей сумме.</p>
+      </article>
+    </div>
+
+    <div class="cards-grid cards-grid-2">
+      <article class="info-card">
+        <h3>Нормативная основа и примечания исходника</h3>
+        <ul class="plain-list">
+          <li>Положение о порядке обеспечения пособиями по временной нетрудоспособности и по беременности и родам, утверждённое постановлением Совета Министров Республики Беларусь от 28.06.2013 № 569 (Положение № 569): п. 18 (100% заработка отдельным категориям), п. 19 (ограничения при нарушении режима, алкоголе, прогуле), п. 22 (минимальный размер из МЗП), п. 29 (максимальный размер).</li>
+          <li>Закон Республики Беларусь от 29.12.2012 № 7-З «О государственных пособиях семьям, воспитывающим детей» (ст. 20) — минимальный размер пособия по уходу.</li>
+          <li>Постановление Совета Министров Республики Беларусь от 30.10.2020 № 208 — ограничение при нарушении самоизоляции (ч. 3 п. 4).</li>
+          <li>Перечень категорий, имеющих право на 100% заработка, и полные формулировки примечаний приведены в исходном Excel-калькуляторе ILEX.</li>
+        </ul>
+      </article>
+
+      <article class="info-card">
+        <h3>Ограничения и сохранение данных</h3>
+        <ul class="plain-list">
+          <li>Справочники СЗП, БПМ и МЗП перенесены из исходного файла (периоды 2024–2028 годов). Для дат вне справочника выводится предупреждение, а расчёт использует нулевые значения — как и при отсутствии данных в Excel.</li>
+          <li>Точный код VBA-кнопок «Добавить строку» / «Удалить строку» в исходном файле извлечь не удалось (проект VBA был закрыт). В онлайн-версии при нарушении режима показываются 7 базовых строк; список можно расширять кнопкой «Добавить строку» и сокращать кнопкой «Удалить последнюю строку».</li>
+          <li>Расчёт сохраняется в браузере (localStorage): можно закрыть вкладку и вернуться к работе. Данные не отправляются на сервер. Кнопка «Новый расчет» очищает текущий расчёт, сохраняя список сотрудников.</li>
+          <li>Калькулятор рассчитывает один случай для одного сотрудника за один период и не ведёт историю расчётов — как и исходный Excel.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="panel-employees" class="tab-panel" role="tabpanel" aria-labelledby="tab-employees" hidden></section>
+  <section id="panel-input" class="tab-panel" role="tabpanel" aria-labelledby="tab-input" hidden></section>
+  <section id="panel-calc" class="tab-panel" role="tabpanel" aria-labelledby="tab-calc" hidden></section>
+  <section id="panel-form" class="tab-panel" role="tabpanel" aria-labelledby="tab-form" hidden></section>
+</main>
+
+<footer class="app-footer no-print">
+  <div class="footer-inner">
+    <span>Калькулятор пособия по временной нетрудоспособности · статическая онлайн-версия без внешних зависимостей</span>
+    <span id="saveStatus" class="save-status" aria-live="polite"></span>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

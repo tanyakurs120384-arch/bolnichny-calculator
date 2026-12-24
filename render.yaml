@@ -1,0 +1,10 @@
+services:
+  - type: web
+    runtime: static
+    name: bolnichny-calculator
+    buildCommand: "true"
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex
